@@ -67,7 +67,7 @@ Some examples:
 
 ## Local Testing For This Repo
 
-This repo currently works locally with `Ruby 3.1.6` managed by `rbenv`.
+This repo currently works locally with `Ruby 3.1.6` managed by `rbenv` and `Bundler 2.6.9`.
 
 1. Enter the repo and initialize `rbenv` in your shell:
     ```bash
@@ -81,6 +81,11 @@ This repo currently works locally with `Ruby 3.1.6` managed by `rbenv`.
     ruby -v
     ```
     It should print `3.1.6`.
+1. Verify the Bundler version:
+    ```bash
+    bundle -v
+    ```
+    It should print `Bundler version 2.6.9`.
 1. Start the local server:
     ```bash
     bash run_server.sh
@@ -90,6 +95,7 @@ This repo currently works locally with `Ruby 3.1.6` managed by `rbenv`.
 
 Notes:
 - Do not use `export PATH="$HOME/.local/share/gem/ruby/3.2.0/bin:$PATH"` for this repo. That mixes an old Ruby 3.2 user gem path with the `rbenv` Ruby 3.1.6 environment and can break `bundle`/`jekyll`.
+- If you see a `DidYouMean::SPELL_CHECKERS.merge!` deprecation warning, you are likely running the repo with an older Bundler version such as `2.2.19` instead of the locked `2.6.9`.
 - This local setup uses `bundle exec jekyll serve --no-watch`, so auto-refresh is disabled.
 
 # Acknowledges
