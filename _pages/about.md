@@ -21,4 +21,4 @@ redirect_from:
 
 # About
 
-Hello strangers! Starting from April 2025, I am mainly working on 3DGS projects.
+I currently work on wireless sensing. This site collects some of my projects and notes.
