@@ -2,6 +2,13 @@
 import Layout from '../Layout.astro';
 import ArrowLink from '../ArrowLink.astro';
 import { topics } from '../topics';
+
+const earlierEntries = [
+  { years: '2018 – 2019', title: 'Machine Learning Studies', side: 'right' },
+  { years: '2016 – 2018', title: 'Software Engineer', side: 'left' },
+  { years: '2013 – 2016', title: 'Master’s in Computer Science', side: 'right' },
+  { years: '2009 – 2013', title: 'Bachelor’s in Computer Science', side: 'right' },
+];
 ---
 <Layout page="About">
   <h1 class="about">About</h1>
@@ -27,4 +34,49 @@ import { topics } from '../topics';
       </li>
     ))}
   </ol>
+
+  <h2 id="before-2020">Before 2020</h2>
+  <ol class="timeline earlier" aria-labelledby="before-2020">
+    {earlierEntries.map(entry => (
+      <li class={entry.side}>
+        <div class="entry">
+          <span class="years">{entry.years}</span>
+          <h3>{entry.title}</h3>
+        </div>
+      </li>
+    ))}
+  </ol>
 </Layout>
+
+<style>
+  #before-2020 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 560px;
+    margin: 24px auto 36px;
+    font-size: 19px;
+    font-style: italic;
+    letter-spacing: 0;
+    color: var(--green);
+  }
+  #before-2020::before, #before-2020::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(to right, #a7b59a 0 5px, transparent 5px 10px);
+  }
+  .earlier li { padding-bottom: 24px; }
+  .earlier li:last-child { padding-bottom: 0; }
+  .earlier li::before {
+    box-sizing: border-box;
+    background: white;
+    border: 1.5px solid #759b39;
+  }
+  .earlier h3 {
+    margin: 4px 0 0;
+    font: 400 22px/1.3 Georgia, serif;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+</style>
