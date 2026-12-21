@@ -11,17 +11,27 @@ a { color: inherit; text-decoration: none; }
 a:hover, a[aria-current], .links a { color: var(--green); }
 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 header { border-bottom: 1px solid var(--line); }
-nav, .primary, .topics, .links { display: flex; align-items: center; }
+nav, .primary, .topics, .links { display: flex; }
 nav {
+  --edge: 24px;
+  --divider-gap: 5cqi;
+  container-type: inline-size;
   max-width: 1000px;
   margin: auto;
-  padding: 24px;
-  gap: 5%;
+  padding-inline: var(--edge);
   font-size: 17px;
   font-weight: 500;
 }
-.primary { gap: 32px; }
-.topics { flex: 1; justify-content: space-between; padding-left: 5%; border-left: 1px solid var(--line); }
+nav a { display: grid; align-content: center; outline-offset: -3px; }
+.primary { margin-left: calc(-1 * var(--edge)); }
+.primary a:first-child { padding-inline: var(--edge) 16px; }
+.primary a:last-child { padding-inline: 16px var(--divider-gap); }
+.topics { flex: 1; margin-right: calc(-1 * var(--edge)); }
+.topics::before { content: ""; margin-block: 24px; border-left: 1px solid var(--line); }
+/* Each link takes half of each adjoining gap, keeping the labels in place. */
+.topics a { flex: 2 0 auto; justify-content: center; padding-block: 24px; }
+.topics a:where(:first-child) { flex-grow: 1; justify-content: start; padding-left: var(--divider-gap); }
+.topics a:where(:last-child) { flex-grow: 1; justify-content: end; padding-right: var(--edge); }
 .external-topic { display: inline-flex; align-items: center; gap: 4px; vertical-align: top; }
 small { display: block; color: #697063; margin-top: 5px; font-size: 14px; font-weight: 400; }
 main { max-width: 1000px; margin: auto; padding: 0 24px 60px; }
@@ -29,8 +39,8 @@ main { max-width: 1000px; margin: auto; padding: 0 24px 60px; }
 h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.03em; }
 h1 { font-size: clamp(32px, 4vw, 39px); }
 p { color: #565e51; line-height: 1.6; }
-.intro p { font-size: 19px; margin: 12px 0 18px; }
-.links { gap: 24px; font-size: 17px; font-weight: 500; }
+.intro p { font-size: 19px; margin-top: 12px; text-wrap: balance; }
+.links { align-items: center; gap: 24px; font-size: 17px; font-weight: 500; }
 .about { text-align: center; margin: 48px 0 36px; font-size: 38px; }
 .timeline { margin: 0; padding: 0; list-style: none; position: relative; }
 .timeline::before { content: ""; position: absolute; top: 8px; bottom: 0; left: 50%; width: 1px; background: #cbd5bf; }
@@ -46,10 +56,12 @@ li > div { padding-inline: 32px; }
 h2 { line-height: 1.25; font-size: 26px; margin: 6px 0; }
 li p { font-size: 17px; }
 @media (max-width: 900px) {
-  nav { display: grid; gap: 20px; padding: 20px; }
-  .topics { border: 0; padding: 0; gap: 16px; flex-wrap: wrap; }
+  nav { --edge: 20px; --divider-gap: 20px; display: grid; }
+  .primary a { padding-block: 20px 10px; }
+  .topics { margin-left: calc(-1 * var(--edge)); }
+  .topics::before { display: none; }
+  .topics a { padding-block: 10px 20px; }
   .intro { flex-direction: column; text-align: center; gap: 22px; padding-top: 10vh; }
-  .intro .links { justify-content: center; }
   .timeline::before, li::before { left: 0; }
   li { display: block; }
   li > div { padding: 0 0 0 24px; }
@@ -58,5 +70,9 @@ li p { font-size: 17px; }
   .role + .entry .years { display: none; }
 }
 @media (max-width: 640px) {
-  .topics { display: grid; grid-template-columns: 1.35fr 1fr; font-size: 15px; }
+  .topics { display: grid; grid-template-columns: 1.35fr 1fr; column-gap: 16px; margin-inline: 0; font-size: 15px; }
+  .topics a { justify-content: start; padding-block: 10px 8px; }
+  .topics a:nth-child(odd) { margin-inline: -20px -8px; padding-inline: 20px 8px; }
+  .topics a:nth-child(even) { margin-inline: -8px -20px; padding-inline: 8px 20px; }
+  .topics a:nth-child(n+3) { padding-block: 8px 20px; }
 }

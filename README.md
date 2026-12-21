@@ -19,8 +19,9 @@ Press Ctrl+C in the terminal to stop the development server.
 
 | File | Content |
 | --- | --- |
-| `src/pages/index.astro` | Introduction, Google Scholar and GitHub links |
-| `src/pages/about.astro` | Timeline layout |
+| `src/pages/index.astro` | Introduction and profile image |
+| `src/pages/about.astro` | Timeline and links to the CV, Google Scholar and GitHub |
+| `public/cv/Jiaqi-Liu-CV.pdf` | Public CV. Replace this file to update the PDF while keeping the same URL. |
 | `src/topics.ts` | Dates, links, timeline descriptions and placement |
 | `src/pages/rf.astro` | RF Inverse Rendering |
 | `src/pages/3dgs.astro` | Publications and interactive projects |
