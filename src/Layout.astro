@@ -1,0 +1,32 @@
+---
+import { topics } from './topics';
+import './style.css';
+interface Props { page: 'Homepage' | 'About' | '3DGS' | 'RF Inverse Rendering' }
+const { page } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/jpeg" href="/images/profile/profile.jpeg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{page === 'Homepage' ? 'Jiaqi Liu' : page + ' · Jiaqi Liu'}</title>
+  </head>
+  <body id="page-top">
+    <header>
+      <nav aria-label="Main">
+        <div class="primary">
+          <a href="/" aria-current={page === 'Homepage' ? 'page' : undefined}>Homepage</a>
+          <a href="/about/" aria-current={page === 'About' ? 'page' : undefined}>About</a>
+        </div>
+        <div class="topics">
+          {topics.map(topic => (
+            <a href={topic.href} aria-current={page === topic.name ? "page" : undefined}>{topic.name}<small>{topic.years}</small></a>
+          ))}
+        </div>
+      </nav>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>

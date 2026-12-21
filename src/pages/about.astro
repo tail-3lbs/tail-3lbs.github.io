@@ -1,0 +1,30 @@
+---
+import Layout from '../Layout.astro';
+import ArrowLink from '../ArrowLink.astro';
+import { topics } from '../topics';
+---
+<Layout page="About">
+  <h1 class="about">About</h1>
+  <ol class="timeline">
+    {topics.map(topic => (
+      <li id={topic.id} class={topic.side}>
+        {'role' in topic && (
+          <div class="role">
+            <span class="years">{topic.years}</span>
+            <h2>{topic.role}</h2>
+            {topic.side === 'left' && (
+              <p><ArrowLink href={topic.href}>{topic.name}</ArrowLink></p>
+            )}
+          </div>
+        )}
+        {'text' in topic && (
+          <div class="entry">
+            <span class="years">{topic.years}</span>
+            <h2><ArrowLink href={topic.href}>{topic.name}</ArrowLink></h2>
+            <p>{topic.text}</p>
+          </div>
+        )}
+      </li>
+    ))}
+  </ol>
+</Layout>
