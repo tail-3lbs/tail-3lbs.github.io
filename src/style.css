@@ -22,6 +22,7 @@ nav {
 }
 .primary { gap: 32px; }
 .topics { flex: 1; justify-content: space-between; padding-left: 5%; border-left: 1px solid var(--line); }
+.external-topic { display: inline-flex; align-items: center; gap: 4px; vertical-align: top; }
 small { display: block; color: #697063; margin-top: 5px; font-size: 14px; font-weight: 400; }
 main { max-width: 1000px; margin: auto; padding: 0 24px 60px; }
 .intro { display: flex; align-items: center; justify-content: center; gap: 36px; padding-top: clamp(80px, 21vh, 280px); }

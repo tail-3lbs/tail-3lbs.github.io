@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from './ArrowIcon.astro';
 import { topics } from './topics';
 import './style.css';
 interface Props { page: 'Homepage' | 'About' | '3DGS' | 'RF Inverse Rendering' }
@@ -22,7 +23,12 @@ const { page } = Astro.props;
         </div>
         <div class="topics">
           {topics.map(topic => (
-            <a href={topic.href} aria-current={page === topic.name ? "page" : undefined}>{topic.name}<small>{topic.years}</small></a>
+            <a href={topic.href} aria-current={page === topic.name ? "page" : undefined}>
+              {topic.href.startsWith('https://') ? (
+                <span class="external-topic">{topic.name}<ArrowIcon size={14} /></span>
+              ) : topic.name}
+              <small>{topic.years}</small>
+            </a>
           ))}
         </div>
       </nav>
