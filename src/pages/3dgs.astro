@@ -1,6 +1,6 @@
 ---
-import Layout from '../Layout.astro';
-import ArrowLink from '../ArrowLink.astro';
+import Layout from '../layouts/Layout.astro';
+import Link from '../components/Link.astro';
 
 const lion = 'https://tail-3lbs.github.io/3dgs-demos/hku-lion/';
 const projects = [
@@ -33,22 +33,22 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   <h1>3D Gaussian Splatting</h1>
   <h2 id="publications">Publications</h2>
   <article>
-    <a href={paper}><img src="/images/cvpr26/tease.webp" width="960" height="392" alt="ShorterSplatting project" /></a>
+    <Link href={paper} preview><img src="/images/cvpr26/tease.webp" width="960" height="392" alt="ShorterSplatting project" /></Link>
     <div>
       <span class="years">CVPR 2026</span>
       <h3>Speeding Up the Learning of 3D Gaussians with Much Shorter Gaussian Lists</h3>
-      <p><a href="/">Jiaqi Liu</a>, <a href="https://h312h.github.io/">Zhizhong Han</a></p>
+      <p><a href="/">Jiaqi Liu</a>, <Link size={14} href="https://h312h.github.io/">Zhizhong Han</Link></p>
       <div class="links">
-        <a href="https://arxiv.org/abs/2603.09277">arXiv</a>
-        <a href={paper}>Project</a>
-        <a href="https://github.com/MachinePerceptionLab/ShorterSplatting">Code</a>
+        <Link size={14} href="https://arxiv.org/abs/2603.09277">arXiv</Link>
+        <Link size={14} href={paper}>Project</Link>
+        <Link size={14} href="https://github.com/MachinePerceptionLab/ShorterSplatting">Code</Link>
       </div>
     </div>
   </article>
   <h2 id="projects">Projects</h2>
   {projects.map(project => (
     <article>
-      <a href={project.url} aria-label={project.title}>
+      <Link href={project.url} preview aria-label={project.title + ' (opens in a new tab)'}>
         {project.video ? (
           <video width="640" height="360" poster={project.image} autoplay muted loop playsinline aria-hidden="true">
             <source src={project.video} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
@@ -56,14 +56,14 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
         ) : (
           <img src={project.image} width="960" height={project.height} loading="lazy" alt="" />
         )}
-      </a>
+      </Link>
       <div>
-        <h3><ArrowLink href={project.url}>{project.title}</ArrowLink></h3>
+        <h3><Link href={project.url}>{project.title}</Link></h3>
         <p>{project.description}</p>
         {project.links && (
           <div class="links">
             {project.links.map(link => (
-              <a href={link.url}>{link.label}</a>
+              <Link size={14} href={link.url}>{link.label}</Link>
             ))}
           </div>
         )}
@@ -85,7 +85,7 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   img, video { display: block; width: 100%; height: auto; }
   video { pointer-events: none; }
   h3 { margin: 6px 0; font-size: 20px; font-weight: 600; line-height: 1.4; }
-  .links { margin-top: 12px; }
+  .links { flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
   @media (max-width: 620px) {
     article { grid-template-columns: 1fr; gap: 14px; }
   }

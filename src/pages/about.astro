@@ -1,7 +1,6 @@
 ---
-import Layout from '../Layout.astro';
-import ArrowIcon from '../ArrowIcon.astro';
-import ArrowLink from '../ArrowLink.astro';
+import Layout from '../layouts/Layout.astro';
+import Link from '../components/Link.astro';
 import { topics } from '../topics';
 
 const profileLinks = [
@@ -27,14 +26,14 @@ const earlierEntries = [
             <span class="years">{topic.years}</span>
             <h2>{topic.role}</h2>
             {topic.side === 'left' && (
-              <p><ArrowLink href={topic.href}>{topic.name}</ArrowLink></p>
+              <p><Link href={topic.href}>{topic.name}</Link></p>
             )}
           </div>
         )}
         {'text' in topic && (
           <div class="entry">
             <span class="years">{topic.years}</span>
-            <h2><ArrowLink href={topic.href}>{topic.name}</ArrowLink></h2>
+            <h2><Link href={topic.href}>{topic.name}</Link></h2>
             <p>{topic.text}</p>
           </div>
         )}
@@ -55,20 +54,26 @@ const earlierEntries = [
   </ol>
   <div class="links profile-links" role="group" aria-label="CV and profiles">
     {profileLinks.map(({ label, href, type }) => (
-      <a
-        href={href}
-        type={type}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={label + (type ? ' (PDF, opens in a new tab)' : ' (opens in a new tab)')}
-      >
-        [<span>{label}</span><ArrowIcon size={15} />]
-      </a>
+      <Link href={href} type={type} size={15} brackets
+        aria-label={label + (type ? ' (PDF, opens in a new tab)' : ' (opens in a new tab)')}>
+        {label}
+      </Link>
     ))}
   </div>
 </Layout>
 
 <style>
+  .about { text-align: center; margin: 48px 0 36px; font-size: 38px; }
+  .timeline { margin: 0; padding: 0; list-style: none; position: relative; }
+  .timeline::before { content: ""; position: absolute; top: 8px; bottom: 0; left: 50%; width: 1px; background: #cbd5bf; }
+  li { display: grid; grid-template-columns: 1fr 1fr; position: relative; padding-bottom: 34px; }
+  li::before {
+    content: ""; position: absolute; left: 50%; top: 5px; transform: translateX(-50%);
+    width: 9px; height: 9px; background: #759b39; border-radius: 50%; box-shadow: 0 0 0 4px white;
+  }
+  li > div { padding-inline: 32px; }
+  .right > .entry { grid-column: 2; }
+  .left, .role { text-align: right; }
   #before-2020 {
     display: flex;
     align-items: center;
@@ -105,21 +110,16 @@ const earlierEntries = [
     gap: 0 32px;
     margin-top: 48px;
   }
-  .profile-links a {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 44px;
-    white-space: nowrap;
-  }
-  .profile-links a:hover { text-decoration: none; }
-  .profile-links a:is(:hover, :focus-visible) span {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  @media (max-width: 900px) {
+    .timeline::before, li::before { left: 0; }
+    li { display: block; }
+    li > div { padding: 0 0 0 24px; }
+    .left, .role { text-align: left; }
+    .role { margin-bottom: 18px; }
+    .role + .entry .years { display: none; }
   }
   @media (max-width: 490px) {
-    .profile-links { font-size: 15px; column-gap: 12px; }
-    .profile-links a { gap: 2px; }
+    .profile-links { font-size: 15px; column-gap: 12px; --link-gap: 2px; }
   }
   @media (max-width: 379px) {
     .profile-links { flex-direction: column; }

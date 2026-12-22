@@ -1,0 +1,189 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Link from '../components/Link.astro';
+
+const courses = [
+  ['Fall 2020', 'Statistical Methods, Data Analysis'],
+  ['Spring 2021', 'Ordinary Differential Equations'],
+  ['Fall 2021', 'Statistical Models and Regression'],
+  ['Spring 2022', 'Introduction to Optimization'],
+  ['Summer 2022', 'Matrix Theory'],
+  ['Fall 2022', 'Theory of Statistics I'],
+  ['Spring 2023', 'Theory of Statistics II'],
+  ['Summer 2023', 'Digital Signal Processing'],
+  ['Fall 2023', 'Probability & Stochastic Process I'],
+  ['Fall 2023', 'Theory of Machine Learning'],
+];
+
+const reports = [
+  {
+    id: 'sparse',
+    course: 'Theory of Statistics I',
+    file: '625.725-sparse-regression.pdf',
+    title: 'Study of Sparse High-Dimensional Regression Algorithms',
+    description: 'I compared LASSO, best subset selection, and other optimization methods for finding the few relevant variables among many predictors.',
+  },
+  {
+    id: 'causal',
+    course: 'Theory of Statistics II',
+    file: '625.726-bayesian-causal-inference.pdf',
+    title: 'Study of Bayesian Nonparametric Modeling for Causal Inference',
+    description: 'I studied how to estimate causal effects from observational data and implemented Bayesian Additive Regression Trees (BART) from scratch.',
+  },
+  {
+    id: 'counts',
+    course: 'Probability & Stochastic Process I',
+    file: '625.721-com-poisson-regression.pdf',
+    title: 'Study of COM-Poisson Regression for Count Data',
+    description: 'I studied the COM-Poisson model for count data, applied it to a new dataset, and used model diagnostics to assess the fit.',
+  },
+];
+---
+<Layout page="Mathematics">
+  <div class="opening">
+    <div>
+      <h1>Mathematics at Johns Hopkins University</h1>
+      <p class="years">September 2020 – December 2023</p>
+    </div>
+    <button class="cloud" popovertarget="topics-cloud" aria-label="Enlarge coursework word cloud">
+      <span>Support recovery · Count data</span>
+      <strong>Sparse regression</strong>
+      <b>BART · COM-Poisson</b>
+      <span>Causal inference · Matrix theory</span>
+    </button>
+  </div>
+  <section aria-labelledby="beginning">
+    <h2 id="beginning">Why mathematics?</h2>
+    <p>When I started university at eighteen, I wanted to study mathematics more than anything else, but I didn’t get to major in it. Years later, I wanted to make the most of my chance to study mathematics at Johns Hopkins while working, so I usually took just one course per semester to give it the time it deserved.</p>
+  </section>
+
+  <section aria-labelledby="coursework">
+    <h2 id="coursework">Courses and topics</h2>
+    <div class="courses">
+      <p>I would have loved to take courses in pure mathematics, especially geometry and analysis. I had the chance, but I also had to think about how I’d make a living. That practical concern tipped the balance toward statistics, with its close ties to machine learning and computer science.</p>
+      <div class="course-heading">
+        <span class="years">{courses.length} courses</span>
+        <Link id="transcript" href="/math/jhu-transcript-redacted.png" type="image/png" size={14}
+          aria-label="View transcript (image, opens in a new tab)">View transcript</Link>
+      </div>
+      <dl style={`--rows: ${Math.ceil(courses.length / 2)}`}>
+        {courses.map(([term, title]) => (
+          <div><dt>{title}</dt><dd>{term}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="reports">
+    <h2 id="reports">Reports</h2>
+    <div class="report-list">
+      {reports.map(report => (
+        <article id={report.id}>
+          <div class="report-heading">
+            <span class="years">{report.course}</span>
+            <Link href={'/math/' + report.file} type="application/pdf" size={14}
+              aria-label={'View report: ' + report.title + ' (PDF, opens in a new tab)'}>View report</Link>
+          </div>
+          <h3>{report.title}</h3>
+          <p>{report.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="reflection">
+    <h2 id="reflection">Analysis and geometry</h2>
+    <p>I’d hoped to come back to analysis and geometry after finishing these courses. Around that time, I got married and went through a change at work, and I had to put those plans on hold.</p>
+  </section>
+
+  <div id="topics-cloud" popover aria-label="Mathematics in my coursework">
+    <div class="heading">
+      <h2>Mathematics in my coursework</h2>
+      <button popovertarget="topics-cloud" popovertargetaction="hide">Close</button>
+    </div>
+    <div class="words">
+      <div>Matrix theory <b>Support recovery</b> Phase transition</div>
+      <div><b>Lasso</b> <strong>Sparse regression</strong> <b>SOCP</b></div>
+      <div><b>Causal inference</b> <strong>BART</strong> Optimization</div>
+      <div>Count data <strong>COM-Poisson</strong> <b>Model diagnostics</b></div>
+      <div>Differential equations <b>Exponential family</b> Machine learning</div>
+      <div>Stochastic processes · Theory of statistics</div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .opening, .heading, dl > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .opening { margin: 48px 0 36px; align-items: center; }
+  .opening p { margin-top: 10px; }
+  section {
+    display: grid;
+    grid-template-columns: 244px minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+    border-top: 1px solid #cbd5bf;
+    padding: 32px 0;
+  }
+  section h2 { margin: 0; font-size: 25px; text-wrap: balance; }
+  a, button { color: var(--green); }
+  a { white-space: nowrap; font-size: 15px; font-weight: 500; }
+  .course-heading, .report-heading { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 10px; }
+  .course-heading { margin-top: 24px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows), auto);
+    grid-auto-flow: column;
+    gap: 11px 40px;
+    margin: 16px 0 0;
+    position: relative;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #565e51;
+  }
+  dl::after {
+    content: "";
+    position: absolute;
+    inset: 3px auto 3px 50%;
+    border-left: 1px solid var(--line);
+  }
+  dd { margin: 0; white-space: nowrap; font-size: 13px; color: #697063; }
+  .report-heading .years { text-wrap: balance; }
+  article + article { margin-top: 21px; padding-top: 21px; border-top: 1px solid var(--line); }
+  h3 { margin: 6px 0 4px; font-size: 19px; font-weight: 600; line-height: 1.4; }
+  article p { font-size: 16px; }
+  button { border: 0; padding: 0; background: transparent; font: inherit; cursor: pointer; }
+  .cloud { display: grid; flex: none; cursor: zoom-in; font-size: 12px; line-height: 1.16; color: #697063; }
+  .cloud strong, .cloud b, .words strong, .words b { color: var(--green); font-family: Georgia, serif; font-weight: 400; }
+  .cloud strong { font-size: 25px; }
+  .cloud b { font-size: 20px; }
+  #topics-cloud { width: min(720px, 84vw); padding: 24px; border: 1px solid var(--line); color: inherit; }
+  #topics-cloud::backdrop { background: rgb(30 38 16 / 26%); }
+  .words { margin: 32px 0 12px; text-align: center; line-height: 1.65; font-size: clamp(14px, 2vw, 18px); color: #697063; }
+  .words b { font-size: 1.35em; }
+  .words strong { font-size: 1.9em; }
+  @media (max-width: 980px) {
+    section { grid-template-columns: 1fr; padding: 26px 0; }
+    section > p, .courses, .report-list { margin-top: 14px; }
+    .report-list { border-left: 2px solid var(--line); padding-left: 18px; }
+  }
+  @media (max-width: 820px) {
+    .opening { flex-direction: column; align-items: start; margin: 32px 0; }
+    .cloud { align-self: center; }
+    dl { display: flex; flex-direction: column; }
+    dl::after { display: none; }
+  }
+  @media (max-width: 490px) {
+    .heading { flex-wrap: wrap; gap: 4px 12px; }
+    dl { font-size: 14px; }
+    dl > div { gap: 8px; }
+    dd { font-size: 12px; }
+    .course-heading .years, .report-heading .years { font-size: 13px; }
+    #topics-cloud { padding: 16px; }
+  }
+</style>

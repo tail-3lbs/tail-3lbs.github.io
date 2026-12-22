@@ -1,5 +1,5 @@
 ---
-import Layout from '../Layout.astro';
+import Layout from '../layouts/Layout.astro';
 ---
 <Layout page="Homepage">
   <section id="about" class="intro">
@@ -10,3 +10,11 @@ import Layout from '../Layout.astro';
     </div>
   </section>
 </Layout>
+
+<style>
+  .intro { display: flex; align-items: center; justify-content: center; gap: 36px; padding-top: clamp(80px, 21vh, 280px); }
+  .intro p { font-size: 19px; margin-top: 12px; text-wrap: balance; }
+  @media (max-width: 900px) {
+    .intro { flex-direction: column; text-align: center; gap: 22px; padding-top: 10vh; }
+  }
+</style>

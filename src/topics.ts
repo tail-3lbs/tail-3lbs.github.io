@@ -27,9 +27,9 @@ export const topics = [
     name: 'Mathematics',
     years: '2020 – 2023',
     side: 'right',
-    href: 'https://tail-3lbs.github.io/math-memory/',
+    href: '/math/',
     id: 'math',
     role: 'Software Engineer',
-    text: 'In 2020, I began studying mathematics. Math Memory collects notes from those years.'
+    text: 'While working as a software engineer, I studied applied and computational mathematics at Johns Hopkins University.'
   }
 ] as const;

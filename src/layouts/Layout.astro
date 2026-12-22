@@ -1,8 +1,8 @@
 ---
-import ArrowIcon from './ArrowIcon.astro';
-import { topics } from './topics';
-import './style.css';
-interface Props { page: 'Homepage' | 'About' | '3DGS' | 'RF Inverse Rendering' }
+import Link from '../components/Link.astro';
+import { topics } from '../topics';
+import '../styles/global.css';
+interface Props { page: 'Homepage' | 'About' | '3DGS' | 'RF Inverse Rendering' | 'Mathematics' }
 const { page } = Astro.props;
 ---
 <!doctype html>
@@ -23,16 +23,17 @@ const { page } = Astro.props;
         </div>
         <div class="topics">
           {topics.map(topic => (
-            <a href={topic.href} aria-current={page === topic.name ? "page" : undefined}>
-              {topic.href.startsWith('https://') ? (
-                <span class="external-topic">{topic.name}<ArrowIcon size={14} /></span>
-              ) : topic.name}
-              <small>{topic.years}</small>
-            </a>
+            <Link href={topic.href} aria-current={page === topic.name ? 'page' : undefined} size={14}>
+              {topic.name}
+              <small slot="detail">{topic.years}</small>
+            </Link>
           ))}
         </div>
       </nav>
     </header>
     <main><slot /></main>
+    <script>
+      import '../scripts/prefetch';
+    </script>
   </body>
 </html>
