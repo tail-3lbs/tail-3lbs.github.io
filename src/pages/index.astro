@@ -3,18 +3,22 @@ import Layout from '../layouts/Layout.astro';
 ---
 <Layout page="Homepage">
   <section id="about" class="intro">
-    <img src="/images/profile/profile.jpeg" alt="" width="156" height="156" />
+    <img src="/images/profile/profile.jpeg" alt="" width="168" height="168" />
     <div>
       <h1>Hi, I’m Jiaqi Liu.</h1>
-      <p>I’ve been a PhD student in the AIoT&nbsp;Lab at the University of Hong Kong since October&nbsp;2026, advised by Prof.&nbsp;Chenshu&nbsp;Wu. I currently work on inverse rendering for RF sensing.</p>
+      <p>I’ve been a PhD student in the AIoT&nbsp;Lab at the University of Hong&nbsp;Kong since October&nbsp;2026, advised by Prof.&nbsp;Chenshu&nbsp;Wu. I currently work on inverse rendering for RF sensing.</p>
     </div>
   </section>
 </Layout>
 
 <style>
   .intro { display: flex; align-items: center; justify-content: center; gap: 36px; padding-top: clamp(80px, 21vh, 280px); }
-  .intro p { font-size: 19px; margin-top: 12px; text-wrap: balance; }
+  .intro h1 { font-size: 44px; }
+  .intro p { max-width: 29em; font-size: 19px; margin-top: 12px; text-wrap: balance; }
   @media (max-width: 900px) {
-    .intro { flex-direction: column; text-align: center; gap: 22px; padding-top: 10vh; }
+    .intro { flex-direction: column; text-align: center; gap: 18px; padding-top: 10vh; }
+    .intro img { width: 136px; height: auto; }
+    .intro h1 { font-size: 36px; }
+    .intro p { font-size: 18px; }
   }
 </style>
