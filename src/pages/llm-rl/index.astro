@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Link from '../../components/Link.astro';
+import { notes } from '../../lib/llm-rl';
+import { formatDate } from '../../lib/reading';
+---
+<Layout page="LLM & RL">
+  <h1>Reinforcement Learning for Large Language Models</h1>
+  <p>A model gives several answers to the same question. How do the rewards for those answers shape the next policy update?</p>
+  <ol aria-label="Articles">
+    {notes.map(note => (
+      <li>
+        <Link href={note.href} type="text/html" data-note
+          aria-label={note.title + ' (opens in a new tab)'} aria-describedby={note.slug}>
+          {note.title}
+          <span slot="detail" class="summary" id={note.slug}>
+            {note.summary}
+            <span class="dates">
+              <span>Created <time datetime={note.date}>{formatDate(note.date)}</time></span>
+              {note.updated && <span>Last updated <time datetime={note.updated}>{formatDate(note.updated)}</time></span>}
+            </span>
+          </span>
+        </Link>
+      </li>
+    ))}
+  </ol>
+</Layout>
+<style>
+  h1 { margin-top: 48px; text-wrap: balance; }
+  p { margin-top: 12px; text-wrap: pretty; }
+  ol { margin: 32px 0 0; padding: 0; list-style: none; counter-reset: note; }
+  li { border-top: 1px solid var(--line); counter-increment: note; }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  a {
+    --link-gap: 10px;
+    display: grid;
+    grid-template-columns: 2ch minmax(0, 1fr);
+    align-items: baseline;
+    gap: 5px 16px;
+    padding-block: 21px;
+    font: 400 25px/1.35 Georgia, serif;
+    letter-spacing: -.02em;
+    text-decoration: none;
+  }
+  a::before {
+    content: counter(note, decimal-leading-zero);
+    font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .04em;
+    color: #697063;
+  }
+  a :global(.link-label) { justify-content: space-between; text-wrap: balance; }
+  a :global(svg) { color: var(--green); }
+  .summary {
+    grid-column: 2;
+    color: #565e51;
+    font: 400 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: normal;
+    text-wrap: pretty;
+  }
+  .dates { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 6px; font-size: 13px; color: #697063; }
+  @media (max-width: 420px) {
+    .dates { flex-direction: column; }
+  }
+  @media (max-width: 640px) {
+    h1 { margin-top: 30px; font-size: 30px; }
+    p { font-size: 16px; }
+    ol { margin-top: 24px; }
+    a { column-gap: 12px; font-size: 19px; padding-block: 18px; }
+    .summary { font-size: 15px; }
+  }
+</style>

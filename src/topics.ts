@@ -19,7 +19,7 @@ export const topics = [
     name: 'LLM & RL',
     years: '2024 – 2025',
     side: 'left',
-    href: 'https://tail-3lbs.github.io/llm-rl-related/',
+    href: '/llm-rl/',
     id: 'llm',
     role: 'Algorithm Engineer'
   },

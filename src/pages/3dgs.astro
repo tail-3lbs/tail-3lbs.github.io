@@ -32,11 +32,11 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
 <Layout page="3DGS">
   <h1>3D Gaussian Splatting</h1>
   <h2 id="publications">Publications</h2>
-  <article>
-    <Link href={paper} preview><img src="/images/cvpr26/tease.webp" width="960" height="392" alt="ShorterSplatting project" /></Link>
+  <article class="publication">
+    <div><img src="/images/cvpr26/tease.webp" width="960" height="392" alt="ShorterSplatting project" /></div>
     <div>
       <span class="years">CVPR 2026</span>
-      <h3>Speeding Up the Learning of 3D Gaussians with Much Shorter Gaussian Lists</h3>
+      <h3><Link href={paper} class="area-link">Speeding Up the Learning of 3D Gaussians with Much Shorter Gaussian Lists&nbsp;</Link></h3>
       <p><a href="/">Jiaqi Liu</a>, <Link size={14} href="https://h312h.github.io/">Zhizhong Han</Link></p>
       <div class="links">
         <Link size={14} href="https://arxiv.org/abs/2603.09277">arXiv</Link>
@@ -48,7 +48,7 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   <h2 id="projects">Projects</h2>
   {projects.map(project => (
     <article>
-      <Link href={project.url} preview aria-label={project.title + ' (opens in a new tab)'}>
+      <div>
         {project.video ? (
           <video width="640" height="360" poster={project.image} autoplay muted loop playsinline aria-hidden="true">
             <source src={project.video} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
@@ -56,9 +56,9 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
         ) : (
           <img src={project.image} width="960" height={project.height} loading="lazy" alt="" />
         )}
-      </Link>
+      </div>
       <div>
-        <h3><Link href={project.url}>{project.title}</Link></h3>
+        <h3><Link class="area-link" href={project.url} aria-label={project.title + ' (opens in a new tab)'}>{project.title}</Link></h3>
         <p>{project.description}</p>
         {project.links && (
           <div class="links">
@@ -75,6 +75,8 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   h1 { margin-top: 48px; }
   h2 { margin-top: 34px; }
   article {
+    position: relative;
+    --link-area: 0 -12px;
     display: grid;
     grid-template-columns: 32% 1fr;
     align-items: center;
@@ -85,7 +87,15 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   img, video { display: block; width: 100%; height: auto; }
   video { pointer-events: none; }
   h3 { margin: 6px 0; font-size: 20px; font-weight: 600; line-height: 1.4; }
+  .publication h3 :global(.link-label) { display: inline; }
+  .publication h3 :global(svg) { vertical-align: -1px; }
+  /* Keep alternate destinations above the main link, including their padding. */
+  .publication p, .links { position: relative; z-index: 1; }
+  .publication p a { padding-block: 6px 4px; }
+  .publication p a:first-child { padding-inline: 11px 4px; margin-inline: -11px -4px; }
+  .publication p a:last-child { padding-inline: 4px 11px; margin-inline: -4px -11px; }
   .links { flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
+  .links a { padding-block: 10px 14px; margin-block: -10px -14px; }
   @media (max-width: 620px) {
     article { grid-template-columns: 1fr; gap: 14px; }
   }

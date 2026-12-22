@@ -10,9 +10,16 @@ body, h1, h2, p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 a:hover, a[aria-current], .links a { color: var(--green); }
 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Extend one native link to its positioned container without moving the label. */
+.area-link::after {
+  content: "";
+  position: absolute;
+  inset: var(--link-area, 0);
+}
+.area-link:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 header { border-bottom: 1px solid var(--line); }
-nav, .primary, .topics, .links { display: flex; }
-nav {
+.site-nav, .primary, .topics, .links { display: flex; }
+.site-nav {
   --edge: 24px;
   --divider-gap: 5cqi;
   container-type: inline-size;
@@ -22,7 +29,7 @@ nav {
   font-size: 17px;
   font-weight: 500;
 }
-nav a { display: grid; align-content: center; outline-offset: -3px; }
+.site-nav a { display: grid; align-content: center; outline-offset: -3px; }
 .primary { margin-left: calc(-1 * var(--edge)); }
 .primary a:first-child { padding-inline: var(--edge) 16px; }
 .primary a:last-child { padding-inline: 16px var(--divider-gap); }
@@ -32,16 +39,20 @@ nav a { display: grid; align-content: center; outline-offset: -3px; }
 .topics a { flex: 2 0 auto; justify-content: center; padding-block: 24px; }
 .topics a:where(:first-child) { flex-grow: 1; justify-content: start; padding-left: var(--divider-gap); }
 .topics a:where(:last-child) { flex-grow: 1; justify-content: end; padding-right: var(--edge); }
-nav small { display: block; color: #697063; margin-top: 5px; font-size: 14px; font-weight: 400; }
+.site-nav small { display: block; color: #697063; margin-top: 5px; font-size: 14px; font-weight: 400; }
 main { max-width: 1000px; margin: auto; padding: 0 24px 60px; }
 h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.03em; }
 h1 { font-size: clamp(32px, 4vw, 39px); }
 p { color: #565e51; line-height: 1.6; }
 .links { align-items: center; gap: 24px; font-size: 17px; font-weight: 500; }
+.links a {
+  padding-inline: var(--link-edge, 11px);
+  margin-inline: calc(-1 * var(--link-edge, 11px));
+}
 .years { font-size: 14px; color: var(--green); font-variant-numeric: tabular-nums; }
 h2 { line-height: 1.25; font-size: 26px; margin: 6px 0; }
 @media (max-width: 900px) {
-  nav { --edge: 20px; --divider-gap: 20px; display: grid; }
+  .site-nav { --edge: 20px; --divider-gap: 20px; display: grid; }
   .primary a { padding-block: 20px 10px; }
   .topics { margin-left: calc(-1 * var(--edge)); }
   .topics::before { display: none; }

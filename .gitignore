@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 /local-media/
+/AGENTS.md
 .DS_Store
 .env
 .env.*

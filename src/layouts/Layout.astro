@@ -2,8 +2,12 @@
 import Link from '../components/Link.astro';
 import { topics } from '../topics';
 import '../styles/global.css';
-interface Props { page: 'Homepage' | 'About' | '3DGS' | 'RF Inverse Rendering' | 'Mathematics' }
-const { page } = Astro.props;
+export interface Props {
+  page: 'Homepage' | 'About' | typeof topics[number]['name'];
+  title?: string;
+  description?: string;
+}
+const { page, title, description } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -12,27 +16,31 @@ const { page } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/jpeg" href="/images/profile/profile.jpeg" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <title>{page === 'Homepage' ? 'Jiaqi Liu' : page + ' · Jiaqi Liu'}</title>
+    {description && <meta name="description" content={description} />}
+    <title>{page === 'Homepage' ? 'Jiaqi Liu' : (title ?? page) + ' · Jiaqi Liu'}</title>
   </head>
   <body id="page-top">
-    <header>
-      <nav aria-label="Main">
-        <div class="primary">
-          <a href="/" aria-current={page === 'Homepage' ? 'page' : undefined}>Homepage</a>
-          <a href="/about/" aria-current={page === 'About' ? 'page' : undefined}>About</a>
-        </div>
-        <div class="topics">
-          {topics.map(topic => (
-            <Link href={topic.href} aria-current={page === topic.name ? 'page' : undefined} size={14}>
-              {topic.name}
-              <small slot="detail">{topic.years}</small>
-            </Link>
-          ))}
-        </div>
-      </nav>
-    </header>
+    <slot name="header">
+      <header>
+        <nav class="site-nav" aria-label="Main" data-arrow-nav>
+          <div class="primary">
+            <a href="/" aria-current={page === 'Homepage' ? 'page' : undefined}>Homepage</a>
+            <a href="/about/" aria-current={page === 'About' ? 'page' : undefined}>About</a>
+          </div>
+          <div class="topics">
+            {topics.map(topic => (
+              <Link href={topic.href} aria-current={page === topic.name ? 'page' : undefined} size={14}>
+                {topic.name}
+                <small slot="detail">{topic.years}</small>
+              </Link>
+            ))}
+          </div>
+        </nav>
+      </header>
+    </slot>
     <main><slot /></main>
     <script>
+      import '../scripts/keyboard';
       import '../scripts/prefetch';
     </script>
   </body>

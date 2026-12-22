@@ -26,14 +26,14 @@ const earlierEntries = [
             <span class="years">{topic.years}</span>
             <h2>{topic.role}</h2>
             {topic.side === 'left' && (
-              <p><Link href={topic.href}>{topic.name}</Link></p>
+              <p><Link class="area-link" href={topic.href}>{topic.name}</Link></p>
             )}
           </div>
         )}
         {'text' in topic && (
           <div class="entry">
             <span class="years">{topic.years}</span>
-            <h2><Link href={topic.href}>{topic.name}</Link></h2>
+            <h2><Link class="area-link" href={topic.href}>{topic.name}</Link></h2>
             <p>{topic.text}</p>
           </div>
         )}
@@ -71,9 +71,14 @@ const earlierEntries = [
     content: ""; position: absolute; left: 50%; top: 5px; transform: translateX(-50%);
     width: 9px; height: 9px; background: #759b39; border-radius: 50%; box-shadow: 0 0 0 4px white;
   }
-  li > div { padding-inline: 32px; }
+  /* A date can have an independent job on one side and a linked topic on the other. */
+  li > div { position: relative; padding-inline: 32px; --link-area: -14px 0; }
   .right > .entry { grid-column: 2; }
   .left, .role { text-align: right; }
+  @media (min-width: 901px) {
+    .right > .entry:only-child { --link-area: -14px 0 -14px -10px; }
+    .left > .role:only-child { --link-area: -14px -10px -14px 0; }
+  }
   #before-2020 {
     display: flex;
     align-items: center;
@@ -105,23 +110,32 @@ const earlierEntries = [
     text-wrap: balance;
   }
   .profile-links {
+    --link-edge: 14px;
     justify-content: center;
     flex-wrap: wrap;
     gap: 0 32px;
     margin-top: 48px;
   }
+  @media (min-width: 491px) {
+    .profile-links a { padding-block: 6px; margin-block: -6px; }
+  }
   @media (max-width: 900px) {
     .timeline::before, li::before { left: 0; }
     li { display: block; }
-    li > div { padding: 0 0 0 24px; }
+    li > div { padding: 0 0 0 24px; --link-area: -12px -10px; }
     .left, .role { text-align: left; }
     .role { margin-bottom: 18px; }
     .role + .entry .years { display: none; }
   }
   @media (max-width: 490px) {
-    .profile-links { font-size: 15px; column-gap: 12px; --link-gap: 2px; }
+    .profile-links {
+      font-size: 15px;
+      column-gap: 12px;
+      --link-gap: 2px;
+      --link-edge: 5px;
+    }
   }
   @media (max-width: 379px) {
-    .profile-links { flex-direction: column; }
+    .profile-links { flex-direction: column; --link-edge: 32px; }
   }
 </style>

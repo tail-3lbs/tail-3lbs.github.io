@@ -1,0 +1,77 @@
+---
+import Layout, { type Props as LayoutProps } from './Layout.astro';
+import { formatDate, renderNote, type Note } from '../lib/reading';
+import 'katex/dist/katex.min.css';
+import '../styles/reading.css';
+
+interface Props {
+  page: LayoutProps['page'];
+  indexHref: string;
+  notes: Note[];
+  current: number;
+}
+
+const { page, indexHref, notes, current } = Astro.props;
+const note = notes[current];
+const { sections, html } = renderNote(note.body);
+const number = (n: number) => String(n).padStart(2, '0');
+---
+<Layout page={page} title={note.title} description={note.description}>
+  <nav slot="header" class="reader-path" aria-label="Breadcrumb">
+    <a href="/">Jiaqi Liu</a>
+    <span aria-hidden="true">/</span>
+    <a href={indexHref}>{page}</a>
+  </nav>
+
+  <div class="reader">
+    <aside aria-label="Reading navigation">
+      <button id="note-menu" aria-expanded="false" aria-controls="note-index" hidden>
+        <span class="counter">{number(current + 1)} / {number(notes.length)}</span>
+        <span>{note.title}</span>
+        <svg aria-hidden="true" width="15" height="10" viewBox="0 0 15 10">
+          <path d="M1 2l6.5 6L14 2" stroke="currentColor" fill="none" stroke-width="1.6"/>
+        </svg>
+      </button>
+      <div id="note-index">
+        <nav aria-label="All notes" data-arrow-nav>
+          <p class="reading-label">Notes</p>
+          {notes.map((item, i) => (
+            <a href={item.href} data-note aria-current={i === current ? 'page' : undefined}>
+              <span class="counter">{number(i + 1)}</span><span>{item.title}</span>
+            </a>
+          ))}
+        </nav>
+        <nav aria-label="In this note">
+          <p class="reading-label">In this note</p>
+          {sections.map(section => (
+            <a href={'#' + section.id}><span set:html={section.label} /></a>
+          ))}
+        </nav>
+      </div>
+    </aside>
+    <article>
+      <div class="byline">
+        <span class="reading-label">Note {number(current + 1)}</span>
+        <time datetime={note.date}>{formatDate(note.date)}</time>
+        {note.updated && <span>Updated <time datetime={note.updated}>{formatDate(note.updated)}</time></span>}
+      </div>
+      <h1 class="note-title" id="note-title">{note.title}</h1>
+      <div class="prose" set:html={html} />
+      <nav class="note-footer" aria-label="Continue reading">
+        {current > 0 && <a href={notes[current - 1].href}>
+          <span>← Previous</span>{notes[current - 1].title}
+        </a>}
+        {current < notes.length - 1 && <a class="next-note" href={notes[current + 1].href}>
+          <span>Next →</span>{notes[current + 1].title}
+        </a>}
+      </nav>
+    </article>
+  </div>
+  <dialog class="viewer" aria-label="Enlarged figure">
+    <button type="button" aria-label="Close figure">×</button>
+    <img alt="" />
+  </dialog>
+  <script>
+    import '../scripts/reading';
+  </script>
+</Layout>

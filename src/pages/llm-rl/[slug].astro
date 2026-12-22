@@ -1,0 +1,14 @@
+---
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
+import { indexHref, notes } from '../../lib/llm-rl';
+
+interface Props { current: number }
+
+export function getStaticPaths() {
+  return notes.map(({ slug }, current) => ({
+    params: { slug },
+    props: { current },
+  }));
+}
+---
+<ReadingLayout page="LLM & RL" indexHref={indexHref} notes={notes} current={Astro.props.current} />

@@ -6,10 +6,9 @@ interface Props extends HTMLAttributes<'a'> {
   href: string;
   size?: number;
   brackets?: boolean;
-  preview?: boolean;
 }
 
-const { href, size = 16, brackets, preview, type, ...attributes } = Astro.props;
+const { href, size = 16, brackets, type, ...attributes } = Astro.props;
 // Other GitHub Pages projects have their own site even when they share our host.
 const newTab = href.startsWith('https://') || !!type;
 ---
@@ -20,7 +19,7 @@ const newTab = href.startsWith('https://') || !!type;
   target={newTab ? '_blank' : undefined}
   rel={newTab ? 'noopener noreferrer' : undefined}
 >
-  {newTab && !preview ? (
+  {newTab ? (
     <span class:list={['link-label', { brackets }]}>
       {brackets && '['}<span><slot /></span><ArrowIcon size={size} />{brackets && ']'}
     </span>

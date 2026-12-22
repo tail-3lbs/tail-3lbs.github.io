@@ -15,16 +15,16 @@ function prefetch(link: HTMLAnchorElement) {
   hinted.add(link.href);
 }
 
-// Only the PDFs linked on the current page. The transcript stays on demand.
+// Warm the article HTML from the index or the reader, leaving figures to the reader.
 function prefetchDocuments() {
-  document.querySelectorAll<HTMLAnchorElement>('a[type="application/pdf"]').forEach(prefetch);
+  document.querySelectorAll<HTMLAnchorElement>('a[type="application/pdf"], a[data-note]:not([aria-current])').forEach(prefetch);
 }
 
 if (document.readyState === 'complete') prefetchDocuments();
 else window.addEventListener('load', prefetchDocuments, { once: true });
 
 // A short pause avoids fetching every page as the pointer crosses the menu.
-for (const link of document.querySelectorAll<HTMLAnchorElement>('nav a:not([target], [aria-current])')) {
+for (const link of document.querySelectorAll<HTMLAnchorElement>('.site-nav a:not([target], [aria-current])')) {
   let timer: number;
   link.addEventListener('mouseenter', () => {
     timer = window.setTimeout(() => prefetch(link), 100);
