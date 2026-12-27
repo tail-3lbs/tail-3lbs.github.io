@@ -1,7 +1,7 @@
 ---
 title: "Deriving the Kimi K1.5 Update"
 slug: "kimi-k1.5"
-summary: "Where does the mean reward come from in the Kimi K1.5 policy gradient?"
+summary: "A step-by-step derivation of the Kimi K1.5 policy gradient."
 description: "A step-by-step derivation of the Kimi K1.5 policy update, from the KL penalty to the mean reward approximation."
 date: 2025-03-31
 updated: 2026-04-20

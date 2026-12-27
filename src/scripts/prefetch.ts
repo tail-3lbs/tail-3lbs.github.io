@@ -16,15 +16,18 @@ function prefetch(link: HTMLAnchorElement) {
 }
 
 // Warm the article HTML from the index or the reader, leaving figures to the reader.
-function prefetchDocuments() {
-  document.querySelectorAll<HTMLAnchorElement>('a[type="application/pdf"], a[data-note]:not([aria-current])').forEach(prefetch);
+function prefetchNotes() {
+  document.querySelectorAll<HTMLAnchorElement>('a[data-note]:not([aria-current])').forEach(prefetch);
 }
 
-if (document.readyState === 'complete') prefetchDocuments();
-else window.addEventListener('load', prefetchDocuments, { once: true });
+if (document.readyState === 'complete') prefetchNotes();
+else window.addEventListener('load', prefetchNotes, { once: true });
 
-// A short pause avoids fetching every page as the pointer crosses the menu.
-for (const link of document.querySelectorAll<HTMLAnchorElement>('.site-nav a:not([target], [aria-current])')) {
+// Pages in the menu and PDFs wait for a hover or focus. PDFs are too large to fetch for everyone.
+// A short pause avoids fetching every link the pointer crosses.
+for (const link of document.querySelectorAll<HTMLAnchorElement>(
+  '.site-nav a:not([target], [aria-current]), a[type="application/pdf"]'
+)) {
   let timer: number;
   link.addEventListener('mouseenter', () => {
     timer = window.setTimeout(() => prefetch(link), 100);

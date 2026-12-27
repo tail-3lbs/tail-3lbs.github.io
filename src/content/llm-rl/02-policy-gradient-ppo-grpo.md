@@ -1,7 +1,7 @@
 ---
 title: "Policy Gradients, PPO and GRPO"
 slug: "policy-gradient-ppo-grpo"
-summary: "How does PPO limit a policy update, and how does GRPO estimate advantages without a critic?"
+summary: "The basics, from policy gradients to PPO and GRPO."
 description: "Starting with a reward for a complete answer, we derive the policy gradient and see how PPO and GRPO use it to update the model."
 date: 2025-03-31
 updated: 2026-04-20

@@ -1,7 +1,7 @@
 ---
 title: "Why Subtract a Baseline?"
 slug: "baselines"
-summary: "Answers to two prompts score 505–508 and 5–8. How can a baseline reduce the variance of the gradient estimate?"
+summary: "What a baseline does, and how it reduces variance."
 description: "A baseline can reduce the variance of a policy gradient estimate. Two prompts with very different reward scales help explain why."
 date: 2025-03-31
 updated: 2026-04-20

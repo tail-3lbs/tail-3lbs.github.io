@@ -51,7 +51,7 @@ main:has(> .reader) { padding-bottom: 0; }
   letter-spacing: .05em;
 }
 .reading-label { line-height: 20px; letter-spacing: .12em; text-transform: uppercase; }
-#note-index .reading-label { margin-bottom: 12px; color: #697063; }
+#note-index .reading-label { margin-bottom: 12px; color: var(--muted); }
 #note-index nav + nav { border-top: 1px solid var(--line); padding-top: 21px; margin-top: 21px; }
 #note-index a {
   display: flex;
@@ -71,7 +71,7 @@ main:has(> .reader) { padding-bottom: 0; }
 #note-index a[data-note] { font-weight: 500; }
 #note-index a:focus-visible { outline-offset: -2px; }
 #note-menu { display: none; }
-.byline { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; font-size: 13px; color: #697063; }
+.byline { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; font-size: 13px; color: var(--muted); }
 .byline > :last-child { margin-left: auto; }
 .note-title { margin: 10px 0 22px; font-size: 36px; line-height: 1.25; text-wrap: balance; }
 .prose { container-type: inline-size; color: #394034; line-height: 1.72; overflow-wrap: anywhere; }
@@ -80,7 +80,7 @@ main:has(> .reader) { padding-bottom: 0; }
 .prose > * + *, .prose :is(.reading-note, blockquote) > * + * { margin-top: 18px; }
 .prose h2 {
   margin: 38px 0 0;
-  color: #242820;
+  color: var(--ink);
   font: 400 24px/1.25 Georgia, serif;
   letter-spacing: -.03em;
   text-wrap: balance;
@@ -113,7 +113,7 @@ main:has(> .reader) { padding-bottom: 0; }
 .prose figure.wide { max-width: none; }
 .prose figure button { display: block; border: 0; padding: 0; background: none; cursor: zoom-in; margin: auto; max-width: 100%; }
 .prose figure img { display: block; height: auto; max-width: 100%; max-height: 580px; object-fit: contain; margin-inline: auto; }
-.prose figcaption { font-size: 13px; color: #697063; margin-top: 10px; }
+.prose figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 .viewer { max-width: 96vw; max-height: 94dvh; border: 0; padding: 0; cursor: zoom-out; }
 .viewer::backdrop { background-color: rgb(19 24 16 / 78%); }
 .viewer img { display: block; min-width: min(1060px, 96vw); max-width: 96vw; max-height: 94dvh; object-fit: contain; }
@@ -123,7 +123,7 @@ main:has(> .reader) { padding-bottom: 0; }
   top: 14px;
   background: white;
   border: 1px solid var(--line);
-  color: #242820;
+  color: var(--ink);
   font-size: 25px;
   border-radius: 50%;
   width: 40px;
@@ -191,7 +191,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 .formula { flex: 1 1 auto; min-width: 0; overflow-x: auto; padding-block: 6px; }
 .prose .katex-display { margin: 0; width: max-content; margin-inline: auto; }
 .prose td .equation { font-size: 14px; }
-.prose .eq-number { position: relative; margin-left: auto; font-variant-numeric: tabular-nums; font-size: 14px; color: #697063; }
+.prose .eq-number { position: relative; margin-left: auto; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); }
 .eq-number::before { content: ""; position: absolute; inset: -8px -12px -8px -8px; }
 /* Reserve equal space either side so the number doesn't pull the formula left. */
 @container (min-width: 600px) {

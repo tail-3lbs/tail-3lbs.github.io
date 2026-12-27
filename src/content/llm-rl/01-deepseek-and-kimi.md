@@ -1,7 +1,7 @@
 ---
 title: "DeepSeek-R1 and Kimi K1.5"
 slug: "deepseek-and-kimi"
-summary: "How do DeepSeek-R1 and Kimi K1.5 use the rewards from several answers to the same prompt?"
+summary: "How the two models use rewards in training."
 description: "Both methods sample several answers to a prompt. The comparison below shows how each turns those scores into a training signal."
 date: 2025-03-31
 updated: 2026-04-20

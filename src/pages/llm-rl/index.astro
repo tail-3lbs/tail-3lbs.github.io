@@ -4,9 +4,10 @@ import Link from '../../components/Link.astro';
 import { notes } from '../../lib/llm-rl';
 import { formatDate } from '../../lib/reading';
 ---
-<Layout page="LLM & RL">
+<Layout page="LLM & RL"
+  description="A series of articles comparing DeepSeek-R1 and Kimi K1.5, along with some basics of reinforcement learning.">
   <h1>Reinforcement Learning for Large Language Models</h1>
-  <p>A model gives several answers to the same question. How do the rewards for those answers shape the next policy update?</p>
+  <p>A series of articles comparing DeepSeek-R1 and Kimi K1.5, along with some basics of reinforcement learning.</p>
   <ol aria-label="Articles">
     {notes.map(note => (
       <li>
@@ -16,8 +17,8 @@ import { formatDate } from '../../lib/reading';
           <span slot="detail" class="summary" id={note.slug}>
             {note.summary}
             <span class="dates">
-              <span>Created <time datetime={note.date}>{formatDate(note.date)}</time></span>
-              {note.updated && <span>Last updated <time datetime={note.updated}>{formatDate(note.updated)}</time></span>}
+              {note.updated ? 'Updated ' : 'Created '}
+              <time datetime={note.updated ?? note.date}>{formatDate(note.updated ?? note.date)}</time>
             </span>
           </span>
         </Link>
@@ -26,7 +27,7 @@ import { formatDate } from '../../lib/reading';
   </ol>
 </Layout>
 <style>
-  h1 { margin-top: 48px; text-wrap: balance; }
+  h1 { margin-top: var(--page-top); text-wrap: balance; }
   p { margin-top: 12px; text-wrap: pretty; }
   ol { margin: 32px 0 0; padding: 0; list-style: none; counter-reset: note; }
   li { border-top: 1px solid var(--line); counter-increment: note; }
@@ -37,9 +38,10 @@ import { formatDate } from '../../lib/reading';
     grid-template-columns: 2ch minmax(0, 1fr);
     align-items: baseline;
     gap: 5px 16px;
-    padding-block: 21px;
-    font: 400 25px/1.35 Georgia, serif;
-    letter-spacing: -.02em;
+    padding-block: 18px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
     text-decoration: none;
   }
   a::before {
@@ -47,26 +49,21 @@ import { formatDate } from '../../lib/reading';
     font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-variant-numeric: tabular-nums;
     letter-spacing: .04em;
-    color: #697063;
+    color: var(--muted);
   }
   a :global(.link-label) { justify-content: space-between; text-wrap: balance; }
   a :global(svg) { color: var(--green); }
   .summary {
     grid-column: 2;
-    color: #565e51;
+    color: var(--text);
     font: 400 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     letter-spacing: normal;
     text-wrap: pretty;
   }
-  .dates { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 6px; font-size: 13px; color: #697063; }
-  @media (max-width: 420px) {
-    .dates { flex-direction: column; }
-  }
+  .dates { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
   @media (max-width: 640px) {
-    h1 { margin-top: 30px; font-size: 30px; }
     p { font-size: 16px; }
     ol { margin-top: 24px; }
-    a { column-gap: 12px; font-size: 19px; padding-block: 18px; }
-    .summary { font-size: 15px; }
+    a { column-gap: 12px; }
   }
 </style>

@@ -8,6 +8,8 @@ const profileLinks = [
   { label: 'Google Scholar', href: 'https://scholar.google.com/citations?hl=en&user=bx3ZwtoAAAAJ' },
   { label: 'GitHub', href: 'https://github.com/tail-3lbs' },
 ];
+// Written with [at], and without a mailto link, so simple scrapers don't collect them.
+const emails = ['liu.jiaqi [at] connect.hku.hk', 'jiaqi.3031 [at] gmail.com'];
 
 const earlierEntries = [
   { years: '2018 – 2019', title: 'Machine Learning Studies', side: 'right' },
@@ -16,7 +18,8 @@ const earlierEntries = [
   { years: '2009 – 2013', title: 'Bachelor’s in Computer Science', side: 'right' },
 ];
 ---
-<Layout page="About">
+<Layout page="About"
+  description="Jiaqi Liu’s background in research, software engineering and mathematics, with a CV, profiles and contact details.">
   <h1 class="about">About</h1>
   <ol class="timeline">
     {topics.map(topic => (
@@ -60,19 +63,22 @@ const earlierEntries = [
       </Link>
     ))}
   </div>
+  <ul class="emails" aria-label="Email addresses">
+    {emails.map(email => <li>{email}</li>)}
+  </ul>
 </Layout>
 
 <style>
-  .about { text-align: center; margin: 48px 0 36px; font-size: 38px; }
+  .about { text-align: center; margin: var(--page-top) 0 36px; }
   .timeline { margin: 0; padding: 0; list-style: none; position: relative; }
   .timeline::before { content: ""; position: absolute; top: 8px; bottom: 0; left: 50%; width: 1px; background: #cbd5bf; }
-  li { display: grid; grid-template-columns: 1fr 1fr; position: relative; padding-bottom: 34px; }
-  li::before {
+  .timeline li { display: grid; grid-template-columns: 1fr 1fr; position: relative; padding-bottom: 34px; }
+  .timeline li::before {
     content: ""; position: absolute; left: 50%; top: 5px; transform: translateX(-50%);
     width: 9px; height: 9px; background: #759b39; border-radius: 50%; box-shadow: 0 0 0 4px white;
   }
   /* A date can have an independent job on one side and a linked topic on the other. */
-  li > div { position: relative; padding-inline: 32px; --link-area: -14px 0; }
+  .timeline li > div { position: relative; padding-inline: 32px; --link-area: -14px 0; }
   .right > .entry { grid-column: 2; }
   .left, .role { text-align: right; }
   @media (min-width: 901px) {
@@ -116,13 +122,14 @@ const earlierEntries = [
     gap: 0 32px;
     margin-top: 48px;
   }
+  .emails { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.5; color: var(--text); }
   @media (min-width: 491px) {
     .profile-links a { padding-block: 6px; margin-block: -6px; }
   }
   @media (max-width: 900px) {
-    .timeline::before, li::before { left: 0; }
-    li { display: block; }
-    li > div { padding: 0 0 0 24px; --link-area: -12px -10px; }
+    .timeline::before, .timeline li::before { left: 0; }
+    .timeline li { display: block; }
+    .timeline li > div { padding: 0 0 0 24px; --link-area: -12px -10px; }
     .left, .role { text-align: left; }
     .role { margin-bottom: 18px; }
     .role + .entry .years { display: none; }

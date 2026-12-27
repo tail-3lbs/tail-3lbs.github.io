@@ -29,15 +29,16 @@ const projects = [
 ];
 const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/';
 ---
-<Layout page="3DGS">
+<Layout page="3DGS"
+  description="Jiaqi Liu’s work on 3D Gaussian Splatting: a CVPR 2026 paper on speeding it up, and interactive viewers.">
   <h1>3D Gaussian Splatting</h1>
   <h2 id="publications">Publications</h2>
   <article class="publication">
     <div><img src="/images/cvpr26/tease.webp" width="960" height="392" alt="ShorterSplatting project" /></div>
     <div>
       <span class="years">CVPR 2026</span>
-      <h3><Link href={paper} class="area-link">Speeding Up the Learning of 3D Gaussians with Much Shorter Gaussian Lists&nbsp;</Link></h3>
-      <p><a href="/">Jiaqi Liu</a>, <Link size={14} href="https://h312h.github.io/">Zhizhong Han</Link></p>
+      <h3 class="item-title"><Link href={paper} class="area-link">Speeding Up the Learning of 3D Gaussians with Much Shorter Gaussian Lists&nbsp;</Link></h3>
+      <p class="item-text"><a href="/">Jiaqi Liu</a>, <Link size={14} href="https://h312h.github.io/">Zhizhong Han</Link></p>
       <div class="links">
         <Link size={14} href="https://arxiv.org/abs/2603.09277">arXiv</Link>
         <Link size={14} href={paper}>Project</Link>
@@ -58,8 +59,8 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
         )}
       </div>
       <div>
-        <h3><Link class="area-link" href={project.url} aria-label={project.title + ' (opens in a new tab)'}>{project.title}</Link></h3>
-        <p>{project.description}</p>
+        <h3 class="item-title"><Link class="area-link" href={project.url} aria-label={project.title + ' (opens in a new tab)'}>{project.title}</Link></h3>
+        <p class="item-text">{project.description}</p>
         {project.links && (
           <div class="links">
             {project.links.map(link => (
@@ -72,7 +73,7 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   ))}
 </Layout>
 <style>
-  h1 { margin-top: 48px; }
+  h1 { margin-top: var(--page-top); }
   h2 { margin-top: 34px; }
   article {
     position: relative;
@@ -86,7 +87,6 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   }
   img, video { display: block; width: 100%; height: auto; }
   video { pointer-events: none; }
-  h3 { margin: 6px 0; font-size: 20px; font-weight: 600; line-height: 1.4; }
   .publication h3 :global(.link-label) { display: inline; }
   .publication h3 :global(svg) { vertical-align: -1px; }
   /* Keep alternate destinations above the main link, including their padding. */
