@@ -46,6 +46,18 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
       </div>
     </div>
   </article>
+  <section class="story" aria-labelledby="story">
+    <h2 id="story">The story behind the paper</h2>
+    <div>
+      <p>My advisor on this project gave me one problem: make 3DGS training faster. For a long time I couldn’t solve it. I looked for a mathematical solution, but the theory was beyond me at the time. I turned to engineering: the CUDA code, the backward pass, densification. Nothing worked. In my experiments, even reducing the total number of Gaussians didn’t help much.</p>
+      <p>What finally worked came from an experiment that wasn’t about speed at all. I raised the learning rate for opacity, just to see whether the quality would improve.</p>
+      <p class="turn">Why was training faster?</p>
+      <p>Little by little, we found that the key wasn’t opacity itself. It was size. When opacity learned faster, the model relied on it more, and the Gaussians didn’t grow as large. Smaller Gaussians cover fewer pixels, so each pixel has a shorter list of Gaussians to compute, both forward and backward.</p>
+      <p>That was the insight: from opacity, to size, to the Gaussian lists. What mattered wasn’t the total number of Gaussians, but how many each pixel had to go through. Much shorter lists can still give good quality.</p>
+      <p>The method works from two sides. On the Gaussian side, we shrink every Gaussian at regular intervals. On the pixel side, we concentrate the weights in each pixel’s list on just a few Gaussians, which in turn changes the Gaussians themselves. Both have the same goal: a shorter list at every pixel. In the image above, the darker the color, the shorter the lists.</p>
+      <p>Finding the insight took a long time, and luck. Building on it was much faster. With the help of AI, even the math and the code for the backward pass came together quickly.</p>
+    </div>
+  </section>
   <h2 id="projects">Projects</h2>
   {projects.map(project => (
     <article>
@@ -75,6 +87,19 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
 <style>
   h1 { margin-top: var(--page-top); }
   h2 { margin-top: 34px; }
+  .story {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    column-gap: 32px;
+    align-items: start;
+    border-top: 1px solid var(--line);
+    padding: 28px 0 10px;
+  }
+  .story h2 { margin: 0; text-wrap: balance; }
+  .story p { text-wrap: pretty; }
+  .story p + p { margin-top: 12px; }
+  .story .turn { margin-block: 18px; color: var(--green); font: italic 21px/1.4 Georgia, serif; }
+  .story .turn + p { margin-top: 0; }
   article {
     position: relative;
     --link-area: 0 -12px;
@@ -97,6 +122,6 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   .links { flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
   .links a { padding-block: 10px 14px; margin-block: -10px -14px; }
   @media (max-width: 620px) {
-    article { grid-template-columns: 1fr; gap: 14px; }
+    article, .story { grid-template-columns: 1fr; gap: 14px; }
   }
 </style>
