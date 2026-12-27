@@ -2,7 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import Link from '../../components/Link.astro';
 import { notes } from '../../lib/llm-rl';
-import { formatDate } from '../../lib/reading';
 ---
 <Layout page="LLM & RL"
   description="A series of articles comparing DeepSeek-R1 and Kimi K1.5, along with some basics of reinforcement learning.">
@@ -16,10 +15,6 @@ import { formatDate } from '../../lib/reading';
           {note.title}
           <span slot="detail" class="summary" id={note.slug}>
             {note.summary}
-            <span class="dates">
-              {note.updated ? 'Updated ' : 'Created '}
-              <time datetime={note.updated ?? note.date}>{formatDate(note.updated ?? note.date)}</time>
-            </span>
           </span>
         </Link>
       </li>
@@ -60,7 +55,6 @@ import { formatDate } from '../../lib/reading';
     letter-spacing: normal;
     text-wrap: pretty;
   }
-  .dates { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
   @media (max-width: 640px) {
     p { font-size: 16px; }
     ol { margin-top: 24px; }

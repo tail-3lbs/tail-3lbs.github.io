@@ -52,8 +52,7 @@ const number = (n: number) => String(n).padStart(2, '0');
     <article>
       <div class="byline">
         <span class="reading-label">Note {number(current + 1)}</span>
-        <time datetime={note.date}>{formatDate(note.date)}</time>
-        {note.updated && <span>Updated <time datetime={note.updated}>{formatDate(note.updated)}</time></span>}
+        <span>Created <time datetime={note.date}>{formatDate(note.date)}</time></span>
       </div>
       <h1 class="note-title" id="note-title">{note.title}</h1>
       <div class="prose" set:html={html} />

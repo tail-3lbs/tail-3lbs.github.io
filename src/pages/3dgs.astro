@@ -88,8 +88,7 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   h1 { margin-top: var(--page-top); }
   h2 { margin-top: 34px; }
   .story { border-top: 1px solid var(--line); padding: 18px 0 6px; }
-  .story > * { max-width: 820px; }
-  .story p { font-size: 16px; text-wrap: pretty; }
+  .story p { font-size: 17px; line-height: 1.65; text-wrap: pretty; }
   .story p + p { margin-top: 10px; }
   .story strong { color: var(--ink); font-weight: 600; }
   .story .turn { margin: 14px 0; color: var(--green); font: italic 20px/1.4 Georgia, serif; }
@@ -117,6 +116,7 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   .links { flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
   .links a { padding-block: 10px 14px; margin-block: -10px -14px; }
   @media (max-width: 620px) {
+    .story p { font-size: 16px; }
     article { grid-template-columns: 1fr; gap: 14px; }
   }
 </style>
