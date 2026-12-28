@@ -44,7 +44,7 @@ const earlierEntries = [
     ))}
   </ol>
 
-  <h2 id="before-2020">Before 2020</h2>
+  <h2 id="before-2020" class="divider">Before 2020</h2>
   <ol class="timeline earlier" aria-labelledby="before-2020">
     {earlierEntries.map(entry => (
       <li class={entry.side}>
@@ -55,6 +55,7 @@ const earlierEntries = [
       </li>
     ))}
   </ol>
+  <h2 id="contact" class="divider">Contact</h2>
   <div class="contact">
     <ul class="emails" aria-label="Email addresses">
       {emails.map(email => <li>{email}</li>)}
@@ -90,7 +91,8 @@ const earlierEntries = [
   .left, .role { text-align: right; }
   .right > .entry:only-child { --link-area: -14px 0 -14px -10px; }
   .left > .role:only-child { --link-area: -14px -10px -14px 0; }
-  #before-2020 {
+  /* The same dashed heading opens "Before 2020" and "Contact". */
+  .divider {
     display: flex;
     align-items: center;
     gap: 20px;
@@ -101,14 +103,15 @@ const earlierEntries = [
     letter-spacing: 0;
     color: var(--green);
   }
-  #before-2020::before, #before-2020::after {
+  .divider::before, .divider::after {
     content: "";
     flex: 1;
     height: 1px;
     background: repeating-linear-gradient(to right, #a7b59a 0 5px, transparent 5px 10px);
   }
   /* With no visible title, the timeline starts lower than the text on other pages. */
-  .about + .timeline { margin-top: clamp(64px, 13vh, 150px); }
+  .about + .timeline { margin-top: 80px; }
+  #contact { margin-top: 120px; }
   .earlier li { padding-bottom: 24px; }
   .earlier li:last-child { padding-bottom: 0; }
   .earlier li::before {
@@ -122,15 +125,6 @@ const earlierEntries = [
     letter-spacing: -.02em;
     text-wrap: balance;
   }
-  /* A pale panel, as wide as the "Before 2020" rule, gives this weight without a heading. */
-  .contact {
-    box-sizing: border-box;
-    max-width: 560px;
-    margin: 180px auto 0;
-    padding: 30px 24px;
-    border-radius: 10px;
-    background: #f3f6ee;
-  }
   .emails { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 36px; margin: 0; padding: 0; list-style: none; line-height: 1.5; }
   .contact .links { flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-top: 16px; font-size: var(--size-note); }
   .contact .links a { padding-block: 8px; margin-block: -8px; }
@@ -140,9 +134,9 @@ const earlierEntries = [
     .timeline h2 { margin: 3px 0; font-size: 18px; text-wrap: balance; }
     .earlier li { padding-bottom: 20px; }
     .earlier h3 { font-size: 17px; }
-    /* A phone screen is short, so the page keeps its smaller gaps here. */
+    /* A phone screen is short, so the gaps are smaller here. */
     .about + .timeline { margin-top: calc(var(--page-top) + 6px); }
-    .contact { margin-top: 52px; padding: 26px 8px; }
+    #contact { margin-top: 52px; }
     .contact .links { column-gap: 15px; }
     .emails { flex-direction: column; align-items: center; }
   }
