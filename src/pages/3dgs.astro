@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Link from '../components/Link.astro';
+import { placeholder } from '../lib/placeholder';
 
 const lion = 'https://tail-3lbs.github.io/3dgs-demos/hku-lion/';
 const projects = [
@@ -27,6 +28,7 @@ const projects = [
     description: 'Compare projected Gaussian ellipses at COLMAP initialization and after training across nine Mip-NeRF 360 scenes.'
   }
 ];
+const teaser = '/images/cvpr26/tease.webp';
 const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/';
 ---
 <Layout page="3DGS"
@@ -34,7 +36,7 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   <h1>3D Gaussian Splatting</h1>
   <h2 id="publications">Publications</h2>
   <article class="publication">
-    <div><img src="/images/cvpr26/tease.webp" width="960" height="392" alt="ShorterSplatting project" /></div>
+    <div><img src={teaser} style={await placeholder(teaser)} fetchpriority="high" width="960" height="392" alt="ShorterSplatting project" /></div>
     <div>
       <span class="years">CVPR 2026</span>
       <h3 class="item-title"><Link href={paper} class="area-link">Speeding Up the Learning of 3D Gaussians with Much Shorter Gaussian Lists&nbsp;</Link></h3>
@@ -57,15 +59,15 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
     <p>In March and April 2026, I looked for a follow‑up, hoping to submit it to NeurIPS in May. I didn’t find anything strong enough for another paper.</p>
   </div>
   <h2 id="projects">Projects</h2>
-  {projects.map(project => (
+  {projects.map(async project => (
     <article>
       <div>
         {project.video ? (
-          <video width="640" height="360" poster={project.image} autoplay muted loop playsinline aria-hidden="true">
-            <source src={project.video} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+          <video width="640" height="360" poster={project.image} style={await placeholder(project.image)} autoplay muted loop playsinline aria-hidden="true">
+            <source data-src={project.video} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
           </video>
         ) : (
-          <img src={project.image} width="960" height={project.height} loading="lazy" alt="" />
+          <img src={project.image} style={await placeholder(project.image)} width="960" height={project.height} loading="lazy" alt="" />
         )}
       </div>
       <div>
@@ -82,6 +84,17 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
     </article>
   ))}
 </Layout>
+<script>
+  // Videos are large, so they start only after everything else on the page has loaded.
+  function startVideos() {
+    for (const source of document.querySelectorAll<HTMLSourceElement>('source[data-src]')) {
+      source.src = source.dataset.src!;
+      source.closest('video')!.load();
+    }
+  }
+  if (document.readyState === 'complete') startVideos();
+  else window.addEventListener('load', startVideos, { once: true });
+</script>
 <style>
   h1 { margin-top: var(--page-top); }
   h2 { margin-top: 34px; }
