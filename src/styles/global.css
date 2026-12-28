@@ -1,7 +1,6 @@
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
-  font-size: 17px;
   -webkit-font-smoothing: antialiased;
   --ink: #242820;
   --text: #565e51;
@@ -9,8 +8,27 @@
   --green: #537522;
   --line: #e2e7dc;
   --page-top: 48px;
+  /* Every text size on the main pages. Phones use one step less for most of them. */
+  --size-title: 38px;    /* page title */
+  --size-heading: 25px;  /* section on a page */
+  --size-item: 19px;     /* one paper, project, report or article; intro lines; green italic labels */
+  --size-body: 17px;     /* paragraphs */
+  --size-note: 16px;     /* a line or two that describes an item */
+  --size-small: 15px;    /* small links and the course list */
+  --size-meta: 14px;     /* years, dates and counts */
 }
-@media (max-width: 640px) { :root { --page-top: 32px; } }
+@media (max-width: 640px) {
+  :root {
+    --page-top: 32px;
+    --size-title: 30px;
+    --size-heading: 23px;
+    --size-item: 18px;
+    --size-body: 16px;
+    --size-note: 15px;
+    --size-meta: 13px;
+  }
+}
+body { font-size: var(--size-body); }
 body, h1, h2, p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 a:hover, a[aria-current], .links a { color: var(--green); }
@@ -45,21 +63,21 @@ header { position: relative; border-bottom: 1px solid var(--line); }
 .topics a { flex: 2 0 auto; justify-content: center; padding-block: 24px; }
 .topics a:where(:first-child) { flex-grow: 1; justify-content: start; padding-left: var(--divider-gap); }
 .topics a:where(:last-child) { flex-grow: 1; justify-content: end; padding-right: var(--edge); }
-.site-nav small { display: block; color: var(--muted); margin-top: 5px; font-size: 14px; font-weight: 400; }
+.site-nav small { display: block; color: var(--muted); margin-top: 5px; font-size: var(--size-meta); font-weight: 400; }
 main { max-width: 1000px; margin: auto; padding: 0 24px 60px; }
 h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.03em; }
-h1 { font-size: clamp(30px, 4vw, 38px); }
+h1 { font-size: var(--size-title); }
 p { color: var(--text); line-height: 1.6; }
-.links { align-items: center; gap: 24px; font-size: 15px; font-weight: 500; }
+.links { align-items: center; gap: 24px; font-size: var(--size-small); font-weight: 500; }
 .links a {
   padding-inline: var(--link-edge, 11px);
   margin-inline: calc(-1 * var(--link-edge, 11px));
 }
-.years { font-size: 14px; color: var(--green); font-variant-numeric: tabular-nums; }
-h2 { line-height: 1.25; font-size: 25px; margin: 6px 0; }
+.years { font-size: var(--size-meta); color: var(--green); font-variant-numeric: tabular-nums; }
+h2 { line-height: 1.25; font-size: var(--size-heading); margin: 6px 0; }
 /* One list entry: a paper, project, report or article. */
-.item-title { margin: 6px 0 4px; font: 600 19px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: normal; text-wrap: balance; }
-.item-text { font-size: 16px; }
+.item-title { margin: 6px 0 4px; font: 600 var(--size-item)/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: normal; text-wrap: balance; }
+.item-text { font-size: var(--size-note); }
 @media (max-width: 900px) {
   .site-nav { --edge: 20px; --divider-gap: 20px; display: grid; }
   .primary a { padding-block: 20px 10px; }

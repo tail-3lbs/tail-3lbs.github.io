@@ -57,7 +57,7 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
     <p>The method works from two sides. On the Gaussian side, we shrink every Gaussian at regular intervals. On the pixel side, we concentrate the weights in each pixel’s list on just a few Gaussians, which in turn changes the Gaussians themselves. Both have the same goal: a shorter list at every pixel. In the image above, the darker the color, the shorter the lists.</p>
     <p>Finding the insight took a long time, and luck. Building on it was much faster. With the help of AI, even the math and the code for the backward pass came together quickly.</p>
     <h4>After the paper</h4>
-    <p>In March and April 2026, I looked for a follow-up, hoping to submit it to NeurIPS in May. I didn’t find anything strong enough for another paper.</p>
+    <p>In March and April 2026, I looked for a follow‑up, hoping to submit it to NeurIPS in May. I didn’t find anything strong enough for another paper.</p>
   </div>
   <h2 id="projects">Projects</h2>
   {projects.map(project => (
@@ -89,10 +89,10 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   h1 { margin-top: var(--page-top); }
   h2 { margin-top: 34px; }
   .story { padding-bottom: 24px; }
-  .story p { font-size: 17px; line-height: 1.65; text-wrap: pretty; }
+  .story p { text-wrap: pretty; }
   .story p + p { margin-top: 10px; }
   .story strong { color: var(--ink); font-weight: 600; }
-  .story h4 { margin: 22px 0 8px; color: var(--green); font: italic 20px/1.4 Georgia, serif; }
+  .story h4 { margin: 22px 0 8px; color: var(--green); font: italic var(--size-item)/1.4 Georgia, serif; }
   .story h4:first-child { margin-top: 4px; }
   article {
     position: relative;
@@ -116,7 +116,6 @@ const paper = 'https://machineperceptionlab.github.io/ShorterSplatting-Project/'
   .links { flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
   .links a { padding-block: 10px 14px; margin-block: -10px -14px; }
   @media (max-width: 620px) {
-    .story p { font-size: 16px; }
     article { grid-template-columns: 1fr; gap: 14px; }
   }
 </style>

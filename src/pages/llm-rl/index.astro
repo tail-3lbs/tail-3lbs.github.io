@@ -34,29 +34,28 @@ import { notes } from '../../lib/llm-rl';
     align-items: baseline;
     gap: 5px 16px;
     padding-block: 18px;
-    font-size: 19px;
+    font-size: var(--size-item);
     font-weight: 600;
     line-height: 1.4;
     text-decoration: none;
   }
   a::before {
     content: counter(note, decimal-leading-zero);
-    font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font: 500 var(--size-meta)/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-variant-numeric: tabular-nums;
     letter-spacing: .04em;
     color: var(--muted);
   }
-  a :global(.link-label) { justify-content: space-between; text-wrap: balance; }
-  a :global(svg) { color: var(--green); }
+  a :global(.link-label) { align-items: flex-start; justify-content: space-between; text-wrap: balance; }
+  a :global(svg) { flex: none; margin-top: 5px; color: var(--green); }
   .summary {
     grid-column: 2;
     color: var(--text);
-    font: 400 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font: 400 var(--size-note)/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     letter-spacing: normal;
     text-wrap: pretty;
   }
   @media (max-width: 640px) {
-    p { font-size: 16px; }
     ol { margin-top: 24px; }
     a { column-gap: 12px; }
   }
