@@ -5,10 +5,9 @@ import ArrowIcon from './ArrowIcon.astro';
 interface Props extends HTMLAttributes<'a'> {
   href: string;
   size?: number;
-  brackets?: boolean;
 }
 
-const { href, size = 16, brackets, type, ...attributes } = Astro.props;
+const { href, size = 16, type, ...attributes } = Astro.props;
 // Other GitHub Pages projects have their own site even when they share our host.
 const newTab = href.startsWith('https://') || !!type;
 ---
@@ -20,8 +19,8 @@ const newTab = href.startsWith('https://') || !!type;
   rel={newTab ? 'noopener noreferrer' : undefined}
 >
   {newTab ? (
-    <span class:list={['link-label', { brackets }]}>
-      {brackets && '['}<span><slot /></span><ArrowIcon size={size} />{brackets && ']'}
+    <span class="link-label">
+      <span><slot /></span><ArrowIcon size={size} />
     </span>
   ) : <slot />}
   <slot name="detail" />
@@ -34,7 +33,6 @@ const newTab = href.startsWith('https://') || !!type;
     gap: var(--link-gap, 4px);
     vertical-align: top;
   }
-  .brackets { min-height: 44px; white-space: nowrap; }
   a:is(:hover, :focus-visible) .link-label > span {
     text-decoration: underline;
     text-underline-offset: 4px;

@@ -55,21 +55,25 @@ const earlierEntries = [
       </li>
     ))}
   </ol>
-  <div class="links profile-links" role="group" aria-label="CV and profiles">
-    {profileLinks.map(({ label, href, type }) => (
-      <Link href={href} type={type} size={15} brackets
-        aria-label={label + (type ? ' (PDF, opens in a new tab)' : ' (opens in a new tab)')}>
-        {label}
-      </Link>
-    ))}
+  <div class="contact">
+    <ul class="emails" aria-label="Email addresses">
+      {emails.map(email => <li>{email}</li>)}
+    </ul>
+    <div class="links" role="group" aria-label="CV and profiles">
+      {profileLinks.map(({ label, href, type }) => (
+        <Link href={href} type={type} size={14}
+          aria-label={label + (type ? ' (PDF, opens in a new tab)' : ' (opens in a new tab)')}>
+          {label}
+        </Link>
+      ))}
+    </div>
   </div>
-  <ul class="emails" aria-label="Email addresses">
-    {emails.map(email => <li>{email}</li>)}
-  </ul>
 </Layout>
 
 <style>
-  .about { text-align: center; margin: var(--page-top) 0 36px; }
+  /* The menu already shows the page name. Keep the heading for screen readers and search engines. */
+  .about { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Work is on the left of the line and study or research on the right, at every width. */
   .timeline { margin: 0; padding: 0; list-style: none; position: relative; }
   .timeline::before { content: ""; position: absolute; top: 8px; bottom: 0; left: 50%; width: 1px; background: #cbd5bf; }
   .timeline li { display: grid; grid-template-columns: 1fr 1fr; position: relative; padding-bottom: 34px; }
@@ -81,10 +85,8 @@ const earlierEntries = [
   .timeline li > div { position: relative; padding-inline: 32px; --link-area: -14px 0; }
   .right > .entry { grid-column: 2; }
   .left, .role { text-align: right; }
-  @media (min-width: 901px) {
-    .right > .entry:only-child { --link-area: -14px 0 -14px -10px; }
-    .left > .role:only-child { --link-area: -14px -10px -14px 0; }
-  }
+  .right > .entry:only-child { --link-area: -14px 0 -14px -10px; }
+  .left > .role:only-child { --link-area: -14px -10px -14px 0; }
   #before-2020 {
     display: flex;
     align-items: center;
@@ -102,6 +104,7 @@ const earlierEntries = [
     height: 1px;
     background: repeating-linear-gradient(to right, #a7b59a 0 5px, transparent 5px 10px);
   }
+  .about + .timeline { margin-top: calc(var(--page-top) + 6px); }
   .earlier li { padding-bottom: 24px; }
   .earlier li:last-child { padding-bottom: 0; }
   .earlier li::before {
@@ -115,34 +118,21 @@ const earlierEntries = [
     letter-spacing: -.02em;
     text-wrap: balance;
   }
-  .profile-links {
-    --link-edge: 14px;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0 32px;
-    margin-top: 48px;
-  }
-  .emails { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.5; color: var(--text); }
-  @media (min-width: 491px) {
-    .profile-links a { padding-block: 6px; margin-block: -6px; }
-  }
-  @media (max-width: 900px) {
-    .timeline::before, .timeline li::before { left: 0; }
-    .timeline li { display: block; }
-    .timeline li > div { padding: 0 0 0 24px; --link-area: -12px -10px; }
-    .left, .role { text-align: left; }
-    .role { margin-bottom: 18px; }
-    .role + .entry .years { display: none; }
-  }
-  @media (max-width: 490px) {
-    .profile-links {
-      font-size: 15px;
-      column-gap: 12px;
-      --link-gap: 2px;
-      --link-edge: 5px;
-    }
-  }
-  @media (max-width: 379px) {
-    .profile-links { flex-direction: column; --link-edge: 32px; }
+  /* A pale panel, as wide as the "Before 2020" rule, gives this weight without a heading. */
+  .contact { box-sizing: border-box; max-width: 560px; margin: 72px auto 0; padding: 30px 24px; border-radius: 10px; background: #f3f6ee; }
+  .emails { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 36px; margin: 0; padding: 0; list-style: none; font-size: 17px; line-height: 1.5; }
+  .contact .links { flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-top: 16px; font-size: 16px; }
+  .contact .links a { padding-block: 8px; margin-block: -8px; }
+  @media (max-width: 640px) {
+    .timeline li > div { padding-inline: 15px; }
+    .timeline li { padding-bottom: 26px; }
+    .timeline h2 { margin: 3px 0; font-size: 18px; letter-spacing: -.02em; text-wrap: balance; }
+    .timeline p { font-size: 15px; }
+    .timeline .years { font-size: 13px; }
+    .earlier li { padding-bottom: 20px; }
+    .earlier h3 { font-size: 17px; }
+    .contact { margin-top: 52px; padding: 26px 8px; }
+    .contact .links { column-gap: 15px; font-size: 15px; }
+    .emails { flex-direction: column; align-items: center; }
   }
 </style>

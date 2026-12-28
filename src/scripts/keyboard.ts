@@ -5,7 +5,7 @@ const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(
 const current = links.findIndex(link => link.getAttribute('aria-current') === 'page');
 
 function needsArrowKeys(target: EventTarget | null) {
-  if (document.querySelector('dialog[open], #note-menu[aria-expanded="true"]')) return true;
+  if (document.querySelector('dialog[open], #note-menu[aria-expanded="true"], #site-menu[aria-expanded="true"]')) return true;
   if (window.getSelection()?.isCollapsed === false) return true;
   if (!(target instanceof HTMLElement)) return false;
   if (target.isContentEditable || target.closest(

@@ -29,7 +29,15 @@ const url = new URL(Astro.url.pathname, Astro.site);
   <body id="page-top">
     <slot name="header">
       <header>
-        <nav class="site-nav" aria-label="Main" data-arrow-nav>
+        <!-- Phones only: one line that stays the same height however many pages there are. -->
+        <div class="phone-bar">
+          <a href="/">Jiaqi Liu</a>
+          <button id="site-menu" type="button" aria-expanded="false" aria-controls="site-pages">
+            {page}
+            <svg aria-hidden="true" width="13" height="9" viewBox="0 0 15 10"><path d="M1 2l6.5 6L14 2" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>
+          </button>
+        </div>
+        <nav id="site-pages" class="site-nav" aria-label="Main" data-arrow-nav>
           <div class="primary">
             <a href="/" aria-current={page === 'Homepage' ? 'page' : undefined}>Homepage</a>
             <a href="/about/" aria-current={page === 'About' ? 'page' : undefined}>About</a>
@@ -48,6 +56,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <main><slot /></main>
     <script>
       import '../scripts/keyboard';
+      import '../scripts/menu';
       import '../scripts/prefetch';
     </script>
   </body>

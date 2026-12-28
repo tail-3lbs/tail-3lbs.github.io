@@ -5,7 +5,7 @@ export const topics = [
     side: 'right',
     href: '/rf/',
     id: 'rf',
-    text: 'I study how to recover the shape of an object from the radio waves it reflects.'
+    text: 'Shape reconstruction'
   },
   {
     name: '3DGS',
@@ -13,7 +13,7 @@ export const topics = [
     side: 'right',
     href: '/3dgs/',
     id: '3dgs',
-    text: 'I worked on speeding up 3D Gaussian Splatting and built interactive viewers to explore how it works.'
+    text: 'Training acceleration'
   },
   {
     name: 'LLM & RL',
@@ -30,6 +30,6 @@ export const topics = [
     href: '/math/',
     id: 'math',
     role: 'Software Engineer',
-    text: 'While working as a software engineer, I studied applied and computational mathematics at Johns Hopkins University.'
+    text: 'Mainly statistics'
   }
 ] as const;
