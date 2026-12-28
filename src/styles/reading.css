@@ -252,7 +252,7 @@ body:has(.viewer[open]) { overflow: hidden; }
     min-height: 52px;
     text-align: left;
     color: #293521;
-    font: 500 15px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font: 500 15px/1.35 var(--sans);
     border: 0;
     cursor: pointer;
   }

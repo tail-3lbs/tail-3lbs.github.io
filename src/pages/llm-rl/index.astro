@@ -41,7 +41,7 @@ import { notes } from '../../lib/llm-rl';
   }
   a::before {
     content: counter(note, decimal-leading-zero);
-    font: 500 var(--size-meta)/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font: 500 var(--size-meta)/1.4 var(--sans);
     font-variant-numeric: tabular-nums;
     letter-spacing: .04em;
     color: var(--muted);
@@ -51,7 +51,7 @@ import { notes } from '../../lib/llm-rl';
   .summary {
     grid-column: 2;
     color: var(--text);
-    font: 400 var(--size-note)/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font: 400 var(--size-note)/1.6 var(--sans);
     letter-spacing: normal;
     text-wrap: pretty;
   }

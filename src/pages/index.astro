@@ -21,9 +21,27 @@ import Layout from '../layouts/Layout.astro';
   @media (min-width: 901px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
     /* Out of the flow, so the picture stays centered on the introduction. */
     .intro > div { position: relative; }
-    .key-hint { position: absolute; top: calc(100% + 36px); left: 0; display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--size-meta); }
+    .key-hint {
+      position: absolute;
+      top: calc(100% + 36px);
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--size-meta);
+      color: var(--muted);
+    }
     .key-hint span { margin-left: 6px; }
-    kbd { display: grid; place-items: center; width: 26px; height: 24px; border: 1px solid var(--line); border-radius: 5px; font: inherit; line-height: 1; }
+    kbd {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 24px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      font: inherit;
+      line-height: 1;
+    }
   }
   @media (max-width: 900px) {
     .intro { flex-direction: column; text-align: center; gap: 18px; padding-top: 10vh; }
