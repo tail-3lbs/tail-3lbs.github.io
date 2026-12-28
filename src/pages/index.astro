@@ -14,11 +14,9 @@ import Layout from '../layouts/Layout.astro';
 
 <style>
   .intro { display: flex; align-items: center; justify-content: center; gap: 36px; padding-top: clamp(80px, 21vh, 280px); }
-  .intro h1 { font-size: 44px; }
   .intro p { max-width: 29em; font-size: var(--size-item); margin-top: 12px; text-wrap: balance; }
   @media (max-width: 900px) {
     .intro { flex-direction: column; text-align: center; gap: 18px; padding-top: 10vh; }
     .intro img { width: 136px; height: auto; }
-    .intro h1 { font-size: 36px; }
   }
 </style>
